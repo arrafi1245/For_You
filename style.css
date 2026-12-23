@@ -233,19 +233,6 @@ a:focus-visible,
 .topbar-right {
   justify-self: end;
   color: var(--ink);
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.btn-music {
-  min-height: 28px;
-  padding: 0 9px;
-}
-
-.btn-music.is-playing {
-  border-color: var(--cobalt);
-  color: #E36B5B;
 }
 
 .logo {
@@ -1454,6 +1441,10 @@ body.is-credits-open {
   font-size: 9.5px;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -1478,13 +1469,8 @@ body.is-credits-open {
     padding: 0 16px;
   }
 
-  .topbar-year-label {
+  .topbar-right {
     display: none;
-  }
-
-  .btn-music {
-    min-height: 36px;
-    padding: 0 8px;
   }
 
   .logo-main {
