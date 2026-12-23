@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kita Berdua | Rekap 2023 - 2026</title>
+  <meta name="description"
+    content="Rekap perjalanan hubungan kita dari satu kelompok praktikum di 2023, menjadi serius pada 12 November 2025, hingga melewati 2026 bersama.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter+Tight:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="bg-linen" aria-hidden="true"></div>
+  <canvas class="bg-dust" id="bgDust" aria-hidden="true"></canvas>
+  <div class="archive-frame" aria-hidden="true">
+    <span class="frame-corner frame-tl"></span>
+    <span class="frame-corner frame-tr"></span>
+    <span class="frame-corner frame-bl"></span>
+    <span class="frame-corner frame-br"></span>
+    <span class="frame-meta frame-meta-l">35MM · REEL 01</span>
+    <span class="frame-meta frame-meta-r">ARCHIVE 2023-2026</span>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="lbl box" id="btnOpenLetterTop">SURAT / 2026</button>
+    </div>
+    <div class="logo" aria-label="Kita Berdua, Rekap 2023 - 2026">
+      <span class="logo-main">Kita Berdua</span>
+      <span class="logo-sub">REKAP 2023 - 2026</span>
+    </div>
+    <div class="topbar-right lbl">
+      <button type="button" class="lbl box btn-music" id="btnToggleMusic" aria-pressed="false"
+        title="Putar lagu latar rak buku (asset/bgm-rak.mp3 - Laufey: Valentine)">MUSIK: OFF</button>
+      <span class="topbar-year-label">ARSIP 2023 - 2026</span>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Tahun">
+    <div class="tab-indicator" id="tabIndicator" aria-hidden="true"></div>
+    <button type="button" class="lbl tab-btn" data-tab="SEMUA">SEMUA</button>
+    <button type="button" class="lbl tab-btn" data-tab="2023">2023</button>
+    <button type="button" class="lbl tab-btn" data-tab="2024">2024</button>
+    <button type="button" class="lbl tab-btn" data-tab="2025">2025</button>
+    <button type="button" class="lbl tab-btn" data-tab="2026">2026</button>
+  </nav>
+
+  <main>
+    <section class="shelf-wrap" id="shelfWrap" aria-label="Rak buku kenangan">
+      <div class="stage" id="stage"></div>
+    </section>
+
+    <button type="button" class="play-ring" id="playRing" aria-label="Buka bab ini">
+      <svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+        <path d="M2 1 L11 6 L2 11 Z" />
+      </svg>
+    </button>
+
+    <div class="caption" aria-live="polite">
+      <div class="mask-line cap-title-mask" id="capTitleMask">
+        <h1 class="cap-title" id="capTitleInitial">Satu Kelompok</h1>
+      </div>
+      <div class="mask-line cap-sub-mask" id="capSubMask">
+        <span class="lbl cap-sub" id="capSubInitial">BAB 01 / AWAL PERTEMUAN</span>
+      </div>
+      <div class="mask-line cap-year-mask" id="capYearMask">
+        <span class="cap-year" id="capYearInitial">2023</span>
+      </div>
+    </div>
+
+    <button type="button" class="arrow-btn arrow-prev" id="btnPrev" aria-label="Bab sebelumnya">
+      <svg width="18" height="10" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.2"
+        aria-hidden="true">
+        <path d="M5 1 L1 5 L5 9 M1 5 L17 5" />
+      </svg>
+    </button>
+    <button type="button" class="arrow-btn arrow-next" id="btnNext" aria-label="Bab berikutnya">
+      <svg width="18" height="10" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.2"
+        aria-hidden="true">
+        <path d="M13 1 L17 5 L13 9 M17 5 L1 5" />
+      </svg>
+    </button>
+  </main>
+
+  <footer class="footer">
+    <span class="lbl">DIBUAT OLEH ARRAFI · UNTUK KAMU</span>
+    <div class="footer-links lbl">
+      <button type="button" id="btnOpenLetterFoot">SURAT</button>
+      <span aria-hidden="true">/</span>
+      <button type="button" id="btnOpenIndexFoot">DAFTAR</button>
+      <span aria-hidden="true">/</span>
+      <button type="button" id="btnOpenCredits">Kredit Akhir</button>
+    </div>
+  </footer>
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <div class="cursor-ring"></div>
+    <div class="cursor-dot"></div>
+    <div class="cursor-label"><span>BUKA</span><span>LIHAT</span></div>
+  </div>
+
+  <!-- 3D Book-Opening / Closing Flip Transition Layer -->
+  <div class="book-flip-fx" id="bookFlipFx" aria-hidden="true">
+    <div class="book-flip-shell" id="bookFlipShell">
+      <div class="book-flip-cover" id="bookFlipCover">
+        <div class="cv-photo" id="bookFlipPhoto"></div>
+        <div class="cv-frame" id="bookFlipFrame"></div>
+      </div>
+      <div class="book-flip-cover-back" id="bookFlipBack"></div>
+    </div>
+  </div>
+
+  <!-- Detail Sheet Dialog -->
+  <div class="dialog-sheet" id="detailDialog" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="dialog-topbar">
+      <button type="button" class="lbl box dialog-close" id="btnCloseDetail"
+        aria-label="Tutup halaman bab">TUTUP</button>
+      <div class="logo" aria-hidden="true">
+        <span class="logo-main">Kita Berdua</span>
+        <span class="logo-sub">REKAP 2023 - 2026</span>
+      </div>
+      <div></div>
+    </div>
+
+    <div class="detail-grid">
+      <div class="detail-left">
+        <div class="reveal-mask">
+          <span class="lbl detail-sub reveal-item" id="detailSub"></span>
+        </div>
+        <div class="reveal-mask">
+          <h2 class="detail-title reveal-item" id="detailTitle"></h2>
+        </div>
+        <div class="reveal-mask">
+          <span class="lbl detail-meta reveal-item" id="detailMeta"></span>
+        </div>
+        <div class="reveal-mask">
+          <p class="detail-synopsis reveal-item" id="detailSynopsis"></p>
+        </div>
+        <div class="reveal-mask">
+          <p class="detail-note reveal-item">Tidak semua terekam di foto, tapi semuanya selalu aku ingat. - Arrafi</p>
+        </div>
+        <div class="reveal-mask">
+          <div class="reveal-item">
+            <div class="detail-actions">
+              <button type="button" class="lbl box box-cobalt btn-tall" id="btnAttachPhoto">PASANG FOTO</button>
+              <button type="button" class="lbl box btn-tall" id="btnResetPhoto" hidden>KEMBALIKAN SAMPUL</button>
+              <button type="button" class="lbl box btn-tall" id="btnNextChapter">LANJUT BAB</button>
+            </div>
+          </div>
+        </div>
+        <div class="reveal-mask">
+          <p class="detail-hint reveal-item">Aku sayang banget sama sosok perempuan satu ini.</p>
+        </div>
+        <input type="file" accept="image/*" id="photoInput" class="sr-only" aria-label="Pilih foto dari perangkat">
+      </div>
+
+      <div class="detail-right">
+        <svg class="poster-svg" id="posterSvg" viewBox="0 0 474 900" aria-hidden="true">
+          <defs>
+            <filter id="inkFilter" x="-30%" y="-20%" width="160%" height="140%">
+              <feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="3" seed="7" result="noise" />
+              <feDisplacementMap in="SourceGraphic" in2="noise" scale="120" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+            <mask id="inkMask" maskUnits="userSpaceOnUse" x="-200" y="-200" width="874" height="1300">
+              <g filter="url(#inkFilter)" id="inkBlobs">
+                <circle cx="150" cy="330" r="0" fill="#fff" />
+                <circle cx="340" cy="600" r="0" fill="#fff" />
+                <circle cx="250" cy="120" r="0" fill="#fff" />
+                <circle cx="90" cy="760" r="0" fill="#fff" />
+                <circle cx="400" cy="250" r="0" fill="#fff" />
+                <circle cx="260" cy="860" r="0" fill="#fff" />
+                <circle cx="230" cy="470" r="0" fill="#fff" />
+              </g>
+            </mask>
+            <clipPath id="posterClip">
+              <rect x="0" y="0" width="474" height="900" rx="2" />
+            </clipPath>
+          </defs>
+          <g clip-path="url(#posterClip)" mask="url(#inkMask)">
+            <rect x="0" y="0" width="474" height="900" fill="#31261F" />
+            <image id="posterPhoto" x="44" y="290" width="386" height="460" preserveAspectRatio="xMidYMid slice" href=""
+              style="display:none" />
+            <image id="posterImage" x="0" y="0" width="474" height="900" preserveAspectRatio="none" href="" />
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Closing Letter Dialog -->
+  <div class="dialog-sheet" id="letterDialog" role="dialog" aria-modal="true" aria-labelledby="letterHeading">
+    <div class="dialog-topbar">
+      <button type="button" class="lbl box dialog-close" id="btnCloseLetter" aria-label="Tutup surat">TUTUP</button>
+      <div class="logo" aria-hidden="true">
+        <span class="logo-main">Kita Berdua</span>
+        <span class="logo-sub">REKAP 2023 - 2026</span>
+      </div>
+      <div></div>
+    </div>
+    <div class="sheet-container">
+      <p class="lbl sheet-kicker">SURAT PENUTUP / AKHIR 2026</p>
+      <h2 class="sheet-title" id="letterHeading">Untuk kamu yang selalu aku ingat.</h2>
+      <div class="letter-body">
+        <p>Kalau ditarik ke belakang, semuanya dimulai di tahun 2023 saat kita kebagian satu kelompok praktikum. Dari
+          obrolan ringan soal tugas, kita jadi sering berbincang tanpa pernah menyangka hubungan ini akan tumbuh
+          seserius sekarang.</p>
+        <p>Sejujurnya, dari 2023 sampai 2025 aku sudah mengharapkan kamu. Aku memilih tidak berbuat apa-apa dulu bukan
+          karena tidak yakin, tapi karena aku ingin menghargai kamu dan ruangmu.</p>
+        <p>Sampai akhirnya di 12 November 2025, kita memutuskan untuk serius melangkah ke hubungan yang lebih dekat.
+          Sepanjang 2026 ini kita sudah melewati banyak hal bersama, baik sedih maupun senangnya. Aku sadar aku masih
+          punya banyak sekali kekurangan, tetapi terima kasih karena kamu tetap menerima aku apa adanya.</p>
+        <p>Tidak semua momen kita selama setahun terakhir sempat diabadikan dalam foto. Tapi aku tidak pernah merasa
+          kehilangan, karena setiap cerita dan rasanya selalu tersimpan jelas di ingatanku.</p>
+      </div>
+      <p class="letter-sign">Arrafi</p>
+    </div>
+  </div>
+
+  <!-- Catalogue Index Dialog -->
+  <div class="dialog-sheet" id="indexDialog" role="dialog" aria-modal="true" aria-labelledby="indexHeading">
+    <div class="dialog-topbar">
+      <button type="button" class="lbl box dialog-close" id="btnCloseIndex" aria-label="Tutup daftar bab">TUTUP</button>
+      <div class="logo" aria-hidden="true">
+        <span class="logo-main">Kita Berdua</span>
+        <span class="logo-sub">REKAP 2023 - 2026</span>
+      </div>
+      <div></div>
+    </div>
+    <div class="sheet-container">
+      <p class="lbl sheet-kicker">KATALOG LENGKAP / 13 EDISI</p>
+      <h2 class="sheet-title" id="indexHeading">Daftar Bab 2023 - 2026</h2>
+      <div class="index-list" id="indexList"></div>
+    </div>
+  </div>
+
+  <!-- Post-chapter 12 non-intrusive credits prompt -->
+  <div class="credits-toast" id="creditsToast" role="status" aria-live="polite" hidden>
+    <span class="credits-toast-text">Bab terakhir selesai.</span>
+    <button type="button" class="lbl credits-toast-action" id="btnToastCredits">Putar Kredit Akhir &rarr;</button>
+    <button type="button" class="credits-toast-dismiss" id="btnDismissToast"
+      aria-label="Tutup pemberitahuan kredit akhir">&times;</button>
+  </div>
+
+  <!-- End Credits & Post-Credit Scene Dialog -->
+  <div class="credits-dialog" id="creditsDialog" role="dialog" aria-modal="true" aria-labelledby="creditsHeading"
+    aria-hidden="true">
+    <div class="credits-bg-slideshow" id="creditsBgSlideshow" aria-hidden="true">
+      <div class="credits-bg-slide" id="creditsBgSlideA"></div>
+      <div class="credits-bg-slide" id="creditsBgSlideB"></div>
+      <div class="credits-bg-scrim"></div>
+    </div>
+    <div class="credits-grain" aria-hidden="true"></div>
+
+    <div class="credits-topbar">
+      <span class="lbl credits-tape-mark" id="creditsTapeMark">END OF TAPE</span>
+      <div class="credits-topbar-actions">
+        <button type="button" class="lbl credits-ctrl-btn" id="btnSkipCredits">Loncat ke Akhir</button>
+        <button type="button" class="lbl credits-ctrl-btn credits-close-btn" id="btnCloseCredits"
+          aria-label="Tutup layar kredit akhir">Tutup</button>
+      </div>
+    </div>
+
+    <div class="credits-viewport" id="creditsViewport">
+      <div class="credits-fade-top" aria-hidden="true"></div>
+      <div class="credits-fade-bottom" aria-hidden="true"></div>
+
+      <div class="credits-roll" id="creditsRoll">
+        <header class="credits-header">
+          <p class="lbl credits-kicker">2026: A YEAR WITH YOU</p>
+          <h2 class="credits-title" id="creditsHeading">End Credits</h2>
+        </header>
+
+        <div class="credits-list">
+          <div class="credits-item">
+            <p class="lbl credits-role">Starring</p>
+            <p class="credits-name">Maisya &amp; Arrafi</p>
+          </div>
+          <div class="credits-item">
+            <p class="lbl credits-role">First Met</p>
+            <p class="credits-name">Kelompok Praktikum, 2023</p>
+          </div>
+          <div class="credits-item">
+            <p class="lbl credits-role">Quietly Hoping</p>
+            <p class="credits-name">2023 sampai 2025, dengan sabar dan rasa hormat buat ruangmu</p>
+          </div>
+          <div class="credits-item">
+            <p class="lbl credits-role">Official Release</p>
+            <p class="credits-name">12 November 2025</p>
+          </div>
+          <div class="credits-item">
+            <p class="lbl credits-role">First Chapter Together</p>
+            <p class="credits-name">Awal 2026, ketika kita akhirnya jalan beriringan</p>
+          </div>
+          <div class="credits-item">
+            <p class="lbl credits-role">Best Soundtrack</p>
+            <p class="credits-name">Tawa kecil di sela obrolan yang nggak pernah benar-benar selesai</p>
+          </div>
+          <div class="credits-item">
+            <p class="lbl credits-role">Hardest Scene</p>
+            <p class="credits-name">Hari-hari hujan, salah paham kecil, dan saat keadaan lagi nggak mudah</p>
+          </div>
+          <div class="credits-item">
+            <p class="lbl credits-role">Favorite Takes</p>
+            <p class="credits-name">Obrolan ringan, tawa yang nggak sempat kefoto, dan semua hal kecil sepanjang 2026
+            </p>
+          </div>
+          <div class="credits-item">
+            <p class="lbl credits-role">Unrecorded Memories</p>
+            <p class="credits-name">Banyak cerita yang nggak sempat masuk kamera, tapi tetap utuh di kepala</p>
+          </div>
+          <div class="credits-item">
+            <p class="lbl credits-role">Runtime</p>
+            <p class="credits-name">2023 sampai 2026 (dan masih lanjut)</p>
+          </div>
+
+          <div class="credits-item credits-special" id="creditsSpecial">
+            <p class="lbl credits-role">Special Thanks</p>
+            <p class="credits-special-text">Terima kasih udah bertahan lewat 2026, termasuk di hari-hari hujan dan waktu
+              aku masih banyak kurangnya. Dokumentasi kita mungkin nggak sebanyak itu, tapi setiap momen yang kita
+              lewatin tetap tinggal dengan jelas.</p>
+            <p class="credits-special-text">Terima kasih udah jadi rumah, teman cerita, dan alasan buat terus berusaha
+              lebih baik. Di antara banyak hal yang bisa berubah sepanjang tahun, kehadiran kamu tetap jadi bagian yang
+              paling aku syukuri.</p>
+            <p class="credits-special-text">Kalau nanti masih ada hari yang berat, semoga kita tetap milih duduk bareng,
+              ngobrol pelan, dan nyari jalan keluarnya sama-sama. Bukan karena semuanya harus selalu sempurna, tapi
+              karena semuanya terasa lebih mungkin kalau sama kamu.</p>
+          </div>
+
+          <div class="credits-item">
+            <p class="lbl credits-role">A Small Promise for 2027</p>
+            <p class="credits-name">Lebih sabar, lebih sering dengerin, dan lebih banyak momen yang kita nikmati tanpa
+              terburu-buru</p>
+          </div>
+          <div class="credits-item">
+            <p class="lbl credits-role">Written By</p>
+            <p class="credits-name">Setiap hari biasa yang berubah jadi berarti karena kamu</p>
+          </div>
+          <div class="credits-item">
+            <p class="lbl credits-role">Directed By</p>
+            <p class="credits-name">Waktu, sabar, dan pilihan buat tetap di sini.</p>
+          </div>
+          <div class="credits-item credits-closing-role">
+            <p class="lbl credits-role">Next Episode</p>
+            <p class="credits-name">2027, belum ditulis. Kita lanjutkan pelan-pelan.</p>
+          </div>
+        </div>
+
+        <!-- Shown inline at the bottom when prefers-reduced-motion: reduce -->
+        <section class="post-credit-inline" aria-label="Pesan penutup tahun baru">
+          <p class="lbl credits-tape-inline">END OF TAPE</p>
+          <h3 class="post-credit-title">Selamat Tahun Baru, 2027.</h3>
+          <p class="post-credit-sub">Kaset berikutnya sengaja masih kosong. Kita rekam bareng pelan-pelan.</p>
+          <p class="post-credit-note">12.12.25 · Arrafi &amp; Maisya</p>
+          <div class="post-credit-actions">
+            <button type="button" class="lbl credits-action-btn" id="btnCreditsReplayInline">Putar Ulang Kredit</button>
+            <button type="button" class="lbl credits-action-btn credits-action-primary"
+              id="btnCreditsBackInline">Kembali ke Rak</button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Interlude hold screen ("END OF TAPE") -->
+    <div class="credits-interlude" id="creditsInterlude" aria-hidden="true">
+      <span class="lbl credits-interlude-mark">END OF TAPE</span>
+    </div>
+
+    <!-- Post-Credit Scene Overlay -->
+    <section class="post-credit-scene" id="postCreditScene" aria-hidden="true"
+      aria-label="Pesan penutup Tahun Baru 2027">
+      <div class="post-credit-card">
+        <h3 class="post-credit-title">Selamat Tahun Baru, 2027.</h3>
+        <p class="post-credit-sub">Kaset berikutnya sengaja masih kosong. Kita rekam bareng pelan-pelan.</p>
+        <p class="post-credit-note">12.12.25 · Arrafi &amp; Maisya</p>
+        <div class="post-credit-actions">
+          <button type="button" class="lbl credits-action-btn" id="btnCreditsReplay">Putar Ulang Kredit</button>
+          <button type="button" class="lbl credits-action-btn credits-action-primary" id="btnCreditsBack">Kembali ke
+            Rak</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="credits-bottombar" id="creditsBottombar">
+      <button type="button" class="lbl credits-ctrl-btn" id="btnToggleCreditsPause" aria-pressed="false">Jeda</button>
+      <span class="credits-hint" id="creditsStatusHint">Spasi: Jeda · Tahan layar: Berhenti sebentar</span>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
