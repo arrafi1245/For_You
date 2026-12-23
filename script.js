@@ -567,10 +567,7 @@
   const posterPhoto = document.getElementById("posterPhoto");
   const posterImage = document.getElementById("posterImage");
   const inkBlobs = Array.from(document.querySelectorAll("#inkBlobs circle"));
-  const btnAttachPhoto = document.getElementById("btnAttachPhoto");
-  const btnResetPhoto = document.getElementById("btnResetPhoto");
   const btnNextChapter = document.getElementById("btnNextChapter");
-  const photoInput = document.getElementById("photoInput");
 
   const letterDialog = document.getElementById("letterDialog");
   const indexDialog = document.getElementById("indexDialog");
@@ -986,7 +983,6 @@
       posterImage.setAttribute("href", coverUrls.get(item.id));
     }
     posterImage.setAttribute("preserveAspectRatio", "none");
-    btnResetPhoto.hidden = !hasCustom;
   }
 
   function syncBookFlipArtwork(item) {
@@ -1360,28 +1356,6 @@
     });
   });
 
-  btnAttachPhoto.addEventListener("click", () => photoInput.click());
-  photoInput.addEventListener("change", () => {
-    const file = photoInput.files && photoInput.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const item = CHAPTERS[active];
-      customPhotos.set(item.id, String(reader.result));
-      applyChapterCoverToTapes(active);
-      populateDetail(item);
-    };
-    reader.readAsDataURL(file);
-    photoInput.value = "";
-  });
-
-  btnResetPhoto.addEventListener("click", () => {
-    const item = CHAPTERS[active];
-    customPhotos.delete(item.id);
-    applyChapterCoverToTapes(active);
-    populateDetail(item);
-  });
-
   document.getElementById("btnOpenLetterTop").addEventListener("click", () => openSheet(letterDialog, "btnCloseLetter"));
   document.getElementById("btnOpenLetterFoot").addEventListener("click", () => openSheet(letterDialog, "btnCloseLetter"));
   document.getElementById("btnCloseLetter").addEventListener("click", () => closeSheet(letterDialog));
@@ -1665,9 +1639,7 @@
     creditsDialog.classList.add("is-visible");
     creditsDialog.setAttribute("aria-hidden", "false");
     fadeShelfMusicOut();
-    if (!musicMutedByUser) {
-      fadeCreditsMusicIn(true);
-    }
+    fadeCreditsMusicIn(true);
     startBgSlideshow();
     startCreditsRoll();
     btnToggleCreditsPause.focus({ preventScroll: true });
@@ -1688,9 +1660,7 @@
     creditsInterlude.setAttribute("aria-hidden", "true");
     postCreditScene.setAttribute("aria-hidden", "true");
     fadeCreditsMusicOut();
-    if (musicUserEnabled && !musicMutedByUser) {
-      fadeShelfMusicIn();
-    }
+    fadeShelfMusicIn();
     if (creditsReturnFocusEl && typeof creditsReturnFocusEl.focus === "function") {
       creditsReturnFocusEl.focus();
     }
@@ -1713,9 +1683,7 @@
   btnCreditsBack.addEventListener("click", closeCredits);
   btnCreditsBackInline.addEventListener("click", closeCredits);
   btnCreditsReplay.addEventListener("click", () => {
-    if (!musicMutedByUser) {
-      fadeCreditsMusicIn(true);
-    }
+    fadeCreditsMusicIn(true);
     startBgSlideshow();
     startCreditsRoll();
     btnToggleCreditsPause.focus({ preventScroll: true });
@@ -1842,9 +1810,8 @@
   });
 
   /* ----------------------------------------------------------------
-     11. BACKGROUND MUSIC (RAK: bgm-rak.mp3 | KREDIT: bgm-kredit.mp3)
+     11. BACKGROUND MUSIC AUTOPLAY (RAK: bgm-rak.mp3 | KREDIT: bgm-kredit.mp3)
   ---------------------------------------------------------------- */
-  const btnToggleMusic = document.getElementById("btnToggleMusic");
   const BGM_SHELF_SRC = "asset/bgm-rak.mp3";
   const BGM_CREDITS_SRC = "asset/bgm-kredit.mp3";
   const BGM_SHELF_VOL = 0.42;
@@ -1862,28 +1829,16 @@
 
   let musicAvailable = true;
   let creditsMusicAvailable = true;
-  let musicUserEnabled = false;
-  let musicMutedByUser = false;
+  let shelfMusicStarted = false;
   const fadeRafs = new WeakMap();
 
   shelfAudio.addEventListener("error", () => {
     musicAvailable = false;
-    btnToggleMusic.textContent = "MUSIK: OFF";
-    btnToggleMusic.classList.remove("is-playing");
-    btnToggleMusic.setAttribute("aria-pressed", "false");
-    btnToggleMusic.title = "File asset/bgm-rak.mp3 belum ditemukan. Taruh lagu Laufey - Valentine di asset/bgm-rak.mp3 lalu refresh.";
   });
 
   creditsAudio.addEventListener("error", () => {
     creditsMusicAvailable = false;
   });
-
-  function updateMusicBtn() {
-    const playing = musicUserEnabled && !musicMutedByUser && !shelfAudio.paused;
-    btnToggleMusic.textContent = playing ? "MUSIK: ON" : "MUSIK: OFF";
-    btnToggleMusic.classList.toggle("is-playing", playing);
-    btnToggleMusic.setAttribute("aria-pressed", String(playing));
-  }
 
   function fadeAudioVolume(audioEl, targetVol, durationMs, onDone) {
     const prevRaf = fadeRafs.get(audioEl);
@@ -1907,18 +1862,25 @@
     fadeRafs.set(audioEl, requestAnimationFrame(step));
   }
 
+  function detachAutoplayRetry() {
+    window.removeEventListener("pointerdown", retryAutoplay);
+    window.removeEventListener("click", retryAutoplay);
+    window.removeEventListener("touchstart", retryAutoplay);
+    window.removeEventListener("keydown", retryAutoplay);
+  }
+
   function fadeShelfMusicIn() {
     if (!musicAvailable || creditsOpen) return;
     const playPromise = shelfAudio.play();
     if (playPromise && typeof playPromise.then === "function") {
       playPromise
         .then(() => {
-          musicUserEnabled = true;
-          updateMusicBtn();
+          shelfMusicStarted = true;
+          detachAutoplayRetry();
           fadeAudioVolume(shelfAudio, BGM_SHELF_VOL, 900);
         })
         .catch(() => {
-          updateMusicBtn();
+          // Browser blocked unmuted autoplay; retry silently on first user gesture
         });
     }
   }
@@ -1927,7 +1889,6 @@
     if (shelfAudio.paused) return;
     fadeAudioVolume(shelfAudio, 0, 700, () => {
       shelfAudio.pause();
-      updateMusicBtn();
     });
   }
 
@@ -1941,6 +1902,7 @@
     if (playPromise && typeof playPromise.then === "function") {
       playPromise
         .then(() => {
+          detachAutoplayRetry();
           fadeAudioVolume(creditsAudio, BGM_CREDITS_VOL, 1200);
         })
         .catch(() => { });
@@ -1954,29 +1916,20 @@
     });
   }
 
-  btnToggleMusic.addEventListener("click", (e) => {
-    e.stopPropagation();
-    if (!musicAvailable) return;
-    if (shelfAudio.paused || musicMutedByUser) {
-      musicMutedByUser = false;
-      musicUserEnabled = true;
-      fadeShelfMusicIn();
-    } else {
-      musicMutedByUser = true;
-      fadeShelfMusicOut();
-    }
-  });
-
-  // Softly try to start shelf music on first user gesture (unless muted)
-  function tryStartMusicOnce(e) {
-    if (e.target && e.target.closest && e.target.closest("#btnToggleMusic")) return;
-    if (musicMutedByUser || creditsOpen || !musicAvailable) return;
-    if (!musicUserEnabled) {
+  function retryAutoplay() {
+    if (creditsOpen) {
+      if (creditsAudio.paused) fadeCreditsMusicIn(false);
+    } else if (!shelfMusicStarted || shelfAudio.paused) {
       fadeShelfMusicIn();
     }
   }
-  window.addEventListener("pointerdown", tryStartMusicOnce, { once: true, passive: true });
-  window.addEventListener("keydown", tryStartMusicOnce, { once: true, passive: true });
+
+  // Try autoplay immediately on load, and silently retry on first interaction if blocked
+  window.addEventListener("pointerdown", retryAutoplay, { passive: true });
+  window.addEventListener("click", retryAutoplay, { passive: true });
+  window.addEventListener("touchstart", retryAutoplay, { passive: true });
+  window.addEventListener("keydown", retryAutoplay, { passive: true });
+  fadeShelfMusicIn();
 
   /* ----------------------------------------------------------------
      12. WARM FLOATING DUST MOTES (BACKGROUND ATMOSPHERE)
