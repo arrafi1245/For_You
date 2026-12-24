@@ -74,14 +74,14 @@
       id: "duabelas",
       vol: "06",
       tab: "2025",
-      title: "Dua Belas November",
+      title: "Dua Belas Desember",
       sub: "BAB 06 / HARI KITA MULAI",
-      yearLabel: "12 NOV 2025",
+      yearLabel: "12 DES 2025",
       tag: "KOMITMEN",
-      meta: "12 NOV 2025 / BAB 06 / KOMITMEN",
+      meta: "12 DES 2025 / BAB 06 / KOMITMEN",
       theme: "ink",
       spineTheme: "vermilion",
-      synopsis: "Tepat pada 12 November 2025, kita memutuskan untuk serius melangkah ke hubungan yang lebih dekat. Tanggal ketika penantian sejak 2023 berubah menjadi cerita kita."
+      synopsis: "Tepat pada 12 Desember 2025, kita memutuskan untuk serius melangkah ke hubungan yang lebih dekat. Tanggal ketika penantian sejak 2023 berubah menjadi cerita kita."
     },
     {
       id: "awal2026",
@@ -153,13 +153,13 @@
       vol: "12",
       tab: "2026",
       title: "Satu Tahun Bersama",
-      sub: "REKAP 2026 / NOVEMBER 2026",
-      yearLabel: "NOV 2026",
+      sub: "REKAP 2026 / DESEMBER 2026",
+      yearLabel: "DES 2026",
       tag: "ANNIVERSARY",
-      meta: "NOV 2026 / BAB 12 / ANNIVERSARY",
+      meta: "DES 2026 / BAB 12 / ANNIVERSARY",
       theme: "vermilion",
       spineTheme: "cobalt",
-      synopsis: "Dari satu kelompok praktikum di 2023, sampai melewati satu tahun penuh sejak 12 November 2025. Terima kasih sudah menemani 2026-ku, dan semoga cerita kita terus berlanjut."
+      synopsis: "Dari satu kelompok praktikum di 2023, sampai melewati satu tahun penuh sejak 12 Desember 2025. Terima kasih sudah menemani 2026-ku, dan semoga cerita kita terus berlanjut."
     },
     {
       id: "kredit",
